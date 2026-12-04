@@ -1,0 +1,5 @@
+Thu Nov 19 02:23:03 PM EST 2026
+[Scholar compute node]
+NVIDIA A40, 580.178.04, 46068 MiB
+b8abe41a5081728f9f4c824ef810902a11ab7ffd
+1875fb29e8c91c86615c00e92d8b4114e56bc24359adb5a8db8b36452fae4a49  $PROJECT_ROOT/models/qwen2.5-7b-instruct-q4_k_m.gguf

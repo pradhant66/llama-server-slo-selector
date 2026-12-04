@@ -1,0 +1,404 @@
+{
+  "strategy": "bounded",
+  "model": "$PROJECT_ROOT/models/qwen2.5-7b-instruct-q4_k_m.gguf",
+  "server_bin": "$PROJECT_ROOT/llama.cpp/build-system-gcc/bin/llama-server",
+  "context_per_slot": 2048,
+  "cache_types": [
+    "f16",
+    "q8_0"
+  ],
+  "flash_attn": "on",
+  "kv_unified": true,
+  "training_trace": "results/ultrachat-traces/train.jsonl",
+  "training_trace_sha256": "82a44936740b75e1046b483bdbd640b116e2ede65066887f8705b9c8efa175bf",
+  "stress_trace": null,
+  "stress_trace_sha256": null,
+  "heldout_trace": "results/ultrachat-traces/heldout.jsonl",
+  "heldout_trace_sha256": "3d860be7b49c9dd2eae09e7263a981151dd03ae58d6f48ecdb70ec536dea0627",
+  "shifted_heldout_trace": "results/ultrachat-traces/heldout_shift.jsonl",
+  "shifted_heldout_trace_sha256": "3bdcb334eff4e75ca88c466fd38e1ded9c28aa2f1d4c1103f96c629ca0b13624",
+  "workload": {
+    "n_predict": 16,
+    "training_requests": 60,
+    "heldout_requests": 60,
+    "stress_requests": null,
+    "shifted_heldout_requests": 60
+  },
+  "limits": {
+    "p95_ttft_s": 6.5,
+    "peak_gpu_mib": 5300.0
+  },
+  "grid_size": 48,
+  "candidates_tested": 12,
+  "server_runs": 21,
+  "screened": [
+    {
+      "candidate": {
+        "parallel": 1,
+        "batch_size": 512,
+        "ubatch_size": 256,
+        "cache_type": "f16"
+      },
+      "phase": "screen",
+      "p95_ttft_s": 4.223436843138188,
+      "throughput_tps": 80.8617562030297,
+      "peak_gpu_mib": 4672.0,
+      "errors": 0,
+      "requests": 30,
+      "elapsed_s": 5.936057074926794,
+      "error_message": null
+    },
+    {
+      "candidate": {
+        "parallel": 8,
+        "batch_size": 2048,
+        "ubatch_size": 512,
+        "cache_type": "q8_0"
+      },
+      "phase": "screen",
+      "p95_ttft_s": 0.9511405150406063,
+      "throughput_tps": 187.3730184993134,
+      "peak_gpu_mib": 5124.0,
+      "errors": 0,
+      "requests": 30,
+      "elapsed_s": 2.5617348956875503,
+      "error_message": null
+    },
+    {
+      "candidate": {
+        "parallel": 1,
+        "batch_size": 512,
+        "ubatch_size": 512,
+        "cache_type": "q8_0"
+      },
+      "phase": "screen",
+      "p95_ttft_s": 4.302511953283101,
+      "throughput_tps": 79.63484631955554,
+      "peak_gpu_mib": 4702.0,
+      "errors": 0,
+      "requests": 30,
+      "elapsed_s": 6.027512102853507,
+      "error_message": null
+    },
+    {
+      "candidate": {
+        "parallel": 1,
+        "batch_size": 2048,
+        "ubatch_size": 256,
+        "cache_type": "q8_0"
+      },
+      "phase": "screen",
+      "p95_ttft_s": 4.400714701972902,
+      "throughput_tps": 78.3660713436799,
+      "peak_gpu_mib": 4628.0,
+      "errors": 0,
+      "requests": 30,
+      "elapsed_s": 6.125099699012935,
+      "error_message": null
+    },
+    {
+      "candidate": {
+        "parallel": 1,
+        "batch_size": 2048,
+        "ubatch_size": 512,
+        "cache_type": "f16"
+      },
+      "phase": "screen",
+      "p95_ttft_s": 4.134880975354463,
+      "throughput_tps": 82.06221444700863,
+      "peak_gpu_mib": 4746.0,
+      "errors": 0,
+      "requests": 30,
+      "elapsed_s": 5.849220658186823,
+      "error_message": null
+    },
+    {
+      "candidate": {
+        "parallel": 8,
+        "batch_size": 512,
+        "ubatch_size": 256,
+        "cache_type": "q8_0"
+      },
+      "phase": "screen",
+      "p95_ttft_s": 0.9873826340772212,
+      "throughput_tps": 180.38348510583083,
+      "peak_gpu_mib": 5044.0,
+      "errors": 0,
+      "requests": 30,
+      "elapsed_s": 2.6609974838793278,
+      "error_message": null
+    },
+    {
+      "candidate": {
+        "parallel": 4,
+        "batch_size": 2048,
+        "ubatch_size": 512,
+        "cache_type": "q8_0"
+      },
+      "phase": "screen",
+      "p95_ttft_s": 1.4453889690339565,
+      "throughput_tps": 155.3378136993953,
+      "peak_gpu_mib": 4878.0,
+      "errors": 0,
+      "requests": 30,
+      "elapsed_s": 3.0900396276265383,
+      "error_message": null
+    },
+    {
+      "candidate": {
+        "parallel": 8,
+        "batch_size": 1024,
+        "ubatch_size": 512,
+        "cache_type": "q8_0"
+      },
+      "phase": "screen",
+      "p95_ttft_s": 0.9277051570825279,
+      "throughput_tps": 188.88253707090993,
+      "peak_gpu_mib": 5124.0,
+      "errors": 0,
+      "requests": 30,
+      "elapsed_s": 2.541261926293373,
+      "error_message": null
+    },
+    {
+      "candidate": {
+        "parallel": 8,
+        "batch_size": 512,
+        "ubatch_size": 512,
+        "cache_type": "q8_0"
+      },
+      "phase": "screen",
+      "p95_ttft_s": 0.8993445159867406,
+      "throughput_tps": 186.44233151615126,
+      "peak_gpu_mib": 5124.0,
+      "errors": 0,
+      "requests": 30,
+      "elapsed_s": 2.574522620998323,
+      "error_message": null
+    },
+    {
+      "candidate": {
+        "parallel": 4,
+        "batch_size": 1024,
+        "ubatch_size": 512,
+        "cache_type": "q8_0"
+      },
+      "phase": "screen",
+      "p95_ttft_s": 1.4565934520214796,
+      "throughput_tps": 154.7092331693009,
+      "peak_gpu_mib": 4878.0,
+      "errors": 0,
+      "requests": 30,
+      "elapsed_s": 3.102594397030771,
+      "error_message": null
+    },
+    {
+      "candidate": {
+        "parallel": 2,
+        "batch_size": 1024,
+        "ubatch_size": 512,
+        "cache_type": "q8_0"
+      },
+      "phase": "screen",
+      "p95_ttft_s": 2.3849558387883008,
+      "throughput_tps": 119.8582557195548,
+      "peak_gpu_mib": 4756.0,
+      "errors": 0,
+      "requests": 30,
+      "elapsed_s": 4.004730396904051,
+      "error_message": null
+    },
+    {
+      "candidate": {
+        "parallel": 4,
+        "batch_size": 512,
+        "ubatch_size": 512,
+        "cache_type": "q8_0"
+      },
+      "phase": "screen",
+      "p95_ttft_s": 1.4320937651209533,
+      "throughput_tps": 156.28022531485837,
+      "peak_gpu_mib": 4878.0,
+      "errors": 0,
+      "requests": 30,
+      "elapsed_s": 3.0714058610610664,
+      "error_message": null
+    }
+  ],
+  "stress_screened": [],
+  "confirmed": [
+    {
+      "candidate": {
+        "parallel": 8,
+        "batch_size": 1024,
+        "ubatch_size": 512,
+        "cache_type": "q8_0"
+      },
+      "phase": "confirm",
+      "p95_ttft_s": 2.3881153729744256,
+      "throughput_tps": 164.1486070576796,
+      "peak_gpu_mib": 5124.0,
+      "errors": 0,
+      "requests": 60,
+      "elapsed_s": 5.848359100986272,
+      "error_message": null
+    },
+    {
+      "candidate": {
+        "parallel": 8,
+        "batch_size": 2048,
+        "ubatch_size": 512,
+        "cache_type": "q8_0"
+      },
+      "phase": "confirm",
+      "p95_ttft_s": 2.3848095941357315,
+      "throughput_tps": 163.8848053485336,
+      "peak_gpu_mib": 5126.0,
+      "errors": 0,
+      "requests": 60,
+      "elapsed_s": 5.85777307394892,
+      "error_message": null
+    },
+    {
+      "candidate": {
+        "parallel": 8,
+        "batch_size": 512,
+        "ubatch_size": 512,
+        "cache_type": "q8_0"
+      },
+      "phase": "confirm",
+      "p95_ttft_s": 2.3016247609630227,
+      "throughput_tps": 166.66721066053339,
+      "peak_gpu_mib": 5124.0,
+      "errors": 0,
+      "requests": 60,
+      "elapsed_s": 5.75998119963333,
+      "error_message": null
+    }
+  ],
+  "best_feasible_grid": null,
+  "winner": {
+    "candidate": {
+      "parallel": 8,
+      "batch_size": 512,
+      "ubatch_size": 512,
+      "cache_type": "q8_0"
+    },
+    "phase": "confirm",
+    "p95_ttft_s": 2.3016247609630227,
+    "throughput_tps": 166.66721066053339,
+    "peak_gpu_mib": 5124.0,
+    "errors": 0,
+    "requests": 60,
+    "elapsed_s": 5.75998119963333,
+    "error_message": null
+  },
+  "heldout_replays": [
+    {
+      "candidate": {
+        "parallel": 8,
+        "batch_size": 512,
+        "ubatch_size": 512,
+        "cache_type": "q8_0"
+      },
+      "phase": "heldout_1",
+      "p95_ttft_s": 2.099537983071059,
+      "throughput_tps": 175.9769652046781,
+      "peak_gpu_mib": 5124.0,
+      "errors": 0,
+      "requests": 60,
+      "elapsed_s": 5.45525943627581,
+      "error_message": null
+    },
+    {
+      "candidate": {
+        "parallel": 8,
+        "batch_size": 512,
+        "ubatch_size": 512,
+        "cache_type": "q8_0"
+      },
+      "phase": "heldout_2",
+      "p95_ttft_s": 2.0930754798464477,
+      "throughput_tps": 176.24117183436798,
+      "peak_gpu_mib": 5124.0,
+      "errors": 0,
+      "requests": 60,
+      "elapsed_s": 5.447081348858774,
+      "error_message": null
+    },
+    {
+      "candidate": {
+        "parallel": 8,
+        "batch_size": 512,
+        "ubatch_size": 512,
+        "cache_type": "q8_0"
+      },
+      "phase": "heldout_3",
+      "p95_ttft_s": 2.1107579190284014,
+      "throughput_tps": 175.61416935877227,
+      "peak_gpu_mib": 5126.0,
+      "errors": 0,
+      "requests": 60,
+      "elapsed_s": 5.4665292869322,
+      "error_message": null
+    }
+  ],
+  "shifted_heldout_replays": [
+    {
+      "candidate": {
+        "parallel": 8,
+        "batch_size": 512,
+        "ubatch_size": 512,
+        "cache_type": "q8_0"
+      },
+      "phase": "heldout_shift_1",
+      "p95_ttft_s": 4.4235051539726555,
+      "throughput_tps": 120.72880305024786,
+      "peak_gpu_mib": 5126.0,
+      "errors": 0,
+      "requests": 60,
+      "elapsed_s": 7.951706434134394,
+      "error_message": null
+    },
+    {
+      "candidate": {
+        "parallel": 8,
+        "batch_size": 512,
+        "ubatch_size": 512,
+        "cache_type": "q8_0"
+      },
+      "phase": "heldout_shift_2",
+      "p95_ttft_s": 4.418085803743452,
+      "throughput_tps": 120.78319588493711,
+      "peak_gpu_mib": 5124.0,
+      "errors": 0,
+      "requests": 60,
+      "elapsed_s": 7.948125506751239,
+      "error_message": null
+    },
+    {
+      "candidate": {
+        "parallel": 8,
+        "batch_size": 512,
+        "ubatch_size": 512,
+        "cache_type": "q8_0"
+      },
+      "phase": "heldout_shift_3",
+      "p95_ttft_s": 4.404621639288962,
+      "throughput_tps": 120.83654286601875,
+      "peak_gpu_mib": 5126.0,
+      "errors": 0,
+      "requests": 60,
+      "elapsed_s": 7.944616564083844,
+      "error_message": null
+    }
+  ],
+  "heldout_feasible": true,
+  "shifted_heldout_feasible": true,
+  "heldout_violation_rate": 0.0,
+  "heldout_throughput_mean_tps": 175.9441021326061,
+  "heldout_throughput_stdev_tps": 0.31479042588727346,
+  "shifted_heldout_throughput_mean_tps": 120.78284726706791,
+  "shifted_heldout_throughput_stdev_tps": 0.053870753905993045,
+  "server_command": "$PROJECT_ROOT/llama.cpp/build-system-gcc/bin/llama-server --host 127.0.0.1 --model $PROJECT_ROOT/models/qwen2.5-7b-instruct-q4_k_m.gguf --parallel 8 --ctx-size 16384 --batch-size 512 --ubatch-size 512 --cache-type-k q8_0 --cache-type-v q8_0 --flash-attn on --kv-unified --n-gpu-layers all --fit off"
+}

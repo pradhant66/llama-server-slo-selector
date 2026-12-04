@@ -1,0 +1,115 @@
+{
+  "label": "throughput-only-grid-screen-winner",
+  "model": "$PROJECT_ROOT/models/qwen2.5-7b-instruct-q4_k_m.gguf",
+  "server_bin": "$PROJECT_ROOT/llama.cpp/build-system-gcc/bin/llama-server",
+  "server_command": "$PROJECT_ROOT/llama.cpp/build-system-gcc/bin/llama-server --host 127.0.0.1 --port 37553 --model $PROJECT_ROOT/models/qwen2.5-7b-instruct-q4_k_m.gguf --ctx-size 16384 --n-gpu-layers all --fit off --parallel 8 --batch-size 512 --ubatch-size 512 --cache-type-k f16 --cache-type-v f16 --flash-attn on --kv-unified",
+  "context_size": 16384,
+  "server_options": [
+    "--parallel=8",
+    "--batch-size=512",
+    "--ubatch-size=512",
+    "--cache-type-k=f16",
+    "--cache-type-v=f16",
+    "--flash-attn=on",
+    "--kv-unified"
+  ],
+  "resolved_server_props": {
+    "total_slots": 8,
+    "total_context_tokens": 16384
+  },
+  "training_trace": "results/ultrachat-traces/train.jsonl",
+  "training_trace_sha256": "82a44936740b75e1046b483bdbd640b116e2ede65066887f8705b9c8efa175bf",
+  "heldout_trace": "results/ultrachat-traces/heldout.jsonl",
+  "heldout_trace_sha256": "3d860be7b49c9dd2eae09e7263a981151dd03ae58d6f48ecdb70ec536dea0627",
+  "shifted_heldout_trace": "results/ultrachat-traces/heldout_shift.jsonl",
+  "shifted_heldout_trace_sha256": "3bdcb334eff4e75ca88c466fd38e1ded9c28aa2f1d4c1103f96c629ca0b13624",
+  "limits": {
+    "p95_ttft_s": 6.5,
+    "peak_gpu_mib": 5300.0
+  },
+  "train": {
+    "candidate": null,
+    "phase": "train",
+    "p95_ttft_s": 2.5279072686098516,
+    "throughput_tps": 162.35280334174888,
+    "peak_gpu_mib": 5542.0,
+    "errors": 0,
+    "requests": 60,
+    "elapsed_s": 5.9130484983325005,
+    "error_message": null
+  },
+  "train_feasible": false,
+  "heldout_replays": [
+    {
+      "candidate": null,
+      "phase": "heldout_1",
+      "p95_ttft_s": 1.936540087684989,
+      "throughput_tps": 182.32050554368953,
+      "peak_gpu_mib": 5540.0,
+      "errors": 0,
+      "requests": 60,
+      "elapsed_s": 5.265452709980309,
+      "error_message": null
+    },
+    {
+      "candidate": null,
+      "phase": "heldout_2",
+      "p95_ttft_s": 1.9524753880687058,
+      "throughput_tps": 181.69409319522487,
+      "peak_gpu_mib": 5540.0,
+      "errors": 0,
+      "requests": 60,
+      "elapsed_s": 5.283605994656682,
+      "error_message": null
+    },
+    {
+      "candidate": null,
+      "phase": "heldout_3",
+      "p95_ttft_s": 1.9525522268377244,
+      "throughput_tps": 181.78192016982223,
+      "peak_gpu_mib": 5540.0,
+      "errors": 0,
+      "requests": 60,
+      "elapsed_s": 5.2810532483272254,
+      "error_message": null
+    }
+  ],
+  "heldout_feasible": false,
+  "shifted_heldout_replays": [
+    {
+      "candidate": null,
+      "phase": "heldout_shift_1",
+      "p95_ttft_s": 4.250455184374005,
+      "throughput_tps": 123.81900980419682,
+      "peak_gpu_mib": 5540.0,
+      "errors": 0,
+      "requests": 60,
+      "elapsed_s": 7.75325211789459,
+      "error_message": null
+    },
+    {
+      "candidate": null,
+      "phase": "heldout_shift_2",
+      "p95_ttft_s": 4.267424974124879,
+      "throughput_tps": 123.39408415170757,
+      "peak_gpu_mib": 5540.0,
+      "errors": 0,
+      "requests": 60,
+      "elapsed_s": 7.779951580334455,
+      "error_message": null
+    },
+    {
+      "candidate": null,
+      "phase": "heldout_shift_3",
+      "p95_ttft_s": 4.295304880943149,
+      "throughput_tps": 123.05180507709038,
+      "peak_gpu_mib": 5542.0,
+      "errors": 0,
+      "requests": 60,
+      "elapsed_s": 7.8015921781770885,
+      "error_message": null
+    }
+  ],
+  "shifted_heldout_feasible": false,
+  "server_runs": 7
+}

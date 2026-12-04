@@ -1,0 +1,787 @@
+Dyno Report Generator
+  Detecting hardware...
+  Tuning (thorough mode)...
+  Build commit: b8abe41
+  Model params: 7615616512
+  Model type: qwen2 7B Q4_K - Medium
+  Model size (llama-bench): 4.36 GiB
+
+  Model type: Dense (skipping MoE-specific tuning)
+
+Dyno Tuning - mode: thorough
+  Model: $PROJECT_ROOT/models/qwen2.5-7b-instruct-q4_k_m.gguf
+  Model size: 4466 MiB
+  VRAM: 46068 MiB
+  Backend: llama.cpp
+
+Phase 1: Coarse sweep (ngl, flash attention, KV cache)...
+                           Dyno - Tuning Progress                           
+ #  ngl  fa  ctk/ctv  batch  threads  pp t/s  tg t/s      ±   score  status 
+ 1   99  ✓   f16/f16    512     auto  5323.5   113.1  ±72.1  1676.2    OK   
+                            Dyno - Tuning Progress                            
+ #  ngl  fa   ctk/ctv   batch  threads  pp t/s  tg t/s      ±   score  status 
+ 1   99  ✓    f16/f16     512     auto  5323.5   113.1  ±72.1  1676.2    OK   
+ 2   99  ✓   q8_0/q8_0    512     auto  5189.0   110.6  ±77.1  1634.2    OK   
+                            Dyno - Tuning Progress                            
+ #  ngl  fa   ctk/ctv   batch  threads  pp t/s  tg t/s      ±   score  status 
+ 1   99  ✓    f16/f16     512     auto  5323.5   113.1  ±72.1  1676.2    OK   
+ 2   99  ✓   q8_0/q8_0    512     auto  5189.0   110.6  ±77.1  1634.2    OK   
+ 3   99  ✓   q4_0/q4_0    512     auto  5174.4   110.5  ±69.6  1629.7    OK   
+                            Dyno - Tuning Progress                            
+ #  ngl  fa   ctk/ctv   batch  threads  pp t/s  tg t/s      ±   score  status 
+ 1   99  ✓    f16/f16     512     auto  5323.5   113.1  ±72.1  1676.2    OK   
+ 2   99  ✓   q8_0/q8_0    512     auto  5189.0   110.6  ±77.1  1634.2    OK   
+ 3   99  ✓   q4_0/q4_0    512     auto  5174.4   110.5  ±69.6  1629.7    OK   
+ 4   99  ✗    f16/f16     512     auto  4816.5   109.7  ±64.7  1521.7    OK   
+                            Dyno - Tuning Progress                            
+ #  ngl  fa   ctk/ctv   batch  threads  pp t/s  tg t/s      ±   score  status 
+ 1   99  ✓    f16/f16     512     auto  5323.5   113.1  ±72.1  1676.2    OK   
+ 2   99  ✓   q8_0/q8_0    512     auto  5189.0   110.6  ±77.1  1634.2    OK   
+ 3   99  ✓   q4_0/q4_0    512     auto  5174.4   110.5  ±69.6  1629.7    OK   
+ 4   99  ✗    f16/f16     512     auto  4816.5   109.7  ±64.7  1521.7    OK   
+ 5   99  ✗   q8_0/q8_0    512     auto       -       -      -       -   ERR   
+                            Dyno - Tuning Progress                            
+ #  ngl  fa   ctk/ctv   batch  threads  pp t/s  tg t/s      ±   score  status 
+ 1   99  ✓    f16/f16     512     auto  5323.5   113.1  ±72.1  1676.2    OK   
+ 2   99  ✓   q8_0/q8_0    512     auto  5189.0   110.6  ±77.1  1634.2    OK   
+ 3   99  ✓   q4_0/q4_0    512     auto  5174.4   110.5  ±69.6  1629.7    OK   
+ 4   99  ✗    f16/f16     512     auto  4816.5   109.7  ±64.7  1521.7    OK   
+ 5   99  ✗   q8_0/q8_0    512     auto       -       -      -       -   ERR   
+ 6   99  ✗   q4_0/q4_0    512     auto       -       -      -       -   ERR   
+                            Dyno - Tuning Progress                            
+ #  ngl  fa   ctk/ctv   batch  threads  pp t/s  tg t/s      ±   score  status 
+ 1   99  ✓    f16/f16     512     auto  5323.5   113.1  ±72.1  1676.2    OK   
+ 2   99  ✓   q8_0/q8_0    512     auto  5189.0   110.6  ±77.1  1634.2    OK   
+ 3   99  ✓   q4_0/q4_0    512     auto  5174.4   110.5  ±69.6  1629.7    OK   
+ 4   99  ✗    f16/f16     512     auto  4816.5   109.7  ±64.7  1521.7    OK   
+ 5   99  ✗   q8_0/q8_0    512     auto       -       -      -       -   ERR   
+ 6   99  ✗   q4_0/q4_0    512     auto       -       -      -       -   ERR   
+ 7   50  ✓    f16/f16     512     auto  5279.9   113.0  ±77.6  1663.0    OK   
+                            Dyno - Tuning Progress                            
+ #  ngl  fa   ctk/ctv   batch  threads  pp t/s  tg t/s      ±   score  status 
+ 1   99  ✓    f16/f16     512     auto  5323.5   113.1  ±72.1  1676.2    OK   
+ 2   99  ✓   q8_0/q8_0    512     auto  5189.0   110.6  ±77.1  1634.2    OK   
+ 3   99  ✓   q4_0/q4_0    512     auto  5174.4   110.5  ±69.6  1629.7    OK   
+ 4   99  ✗    f16/f16     512     auto  4816.5   109.7  ±64.7  1521.7    OK   
+ 5   99  ✗   q8_0/q8_0    512     auto       -       -      -       -   ERR   
+ 6   99  ✗   q4_0/q4_0    512     auto       -       -      -       -   ERR   
+ 7   50  ✓    f16/f16     512     auto  5279.9   113.0  ±77.6  1663.0    OK   
+ 8   50  ✓   q8_0/q8_0    512     auto  5163.3   110.5  ±66.3  1626.3    OK   
+                            Dyno - Tuning Progress                            
+ #  ngl  fa   ctk/ctv   batch  threads  pp t/s  tg t/s      ±   score  status 
+ 1   99  ✓    f16/f16     512     auto  5323.5   113.1  ±72.1  1676.2    OK   
+ 2   99  ✓   q8_0/q8_0    512     auto  5189.0   110.6  ±77.1  1634.2    OK   
+ 3   99  ✓   q4_0/q4_0    512     auto  5174.4   110.5  ±69.6  1629.7    OK   
+ 4   99  ✗    f16/f16     512     auto  4816.5   109.7  ±64.7  1521.7    OK   
+ 5   99  ✗   q8_0/q8_0    512     auto       -       -      -       -   ERR   
+ 6   99  ✗   q4_0/q4_0    512     auto       -       -      -       -   ERR   
+ 7   50  ✓    f16/f16     512     auto  5279.9   113.0  ±77.6  1663.0    OK   
+ 8   50  ✓   q8_0/q8_0    512     auto  5163.3   110.5  ±66.3  1626.3    OK   
+ 9   50  ✓   q4_0/q4_0    512     auto  5168.5   110.6  ±61.8  1628.0    OK   
+                            Dyno - Tuning Progress                             
+ #   ngl  fa   ctk/ctv   batch  threads  pp t/s  tg t/s      ±   score  status 
+ 1    99  ✓    f16/f16     512     auto  5323.5   113.1  ±72.1  1676.2    OK   
+ 2    99  ✓   q8_0/q8_0    512     auto  5189.0   110.6  ±77.1  1634.2    OK   
+ 3    99  ✓   q4_0/q4_0    512     auto  5174.4   110.5  ±69.6  1629.7    OK   
+ 4    99  ✗    f16/f16     512     auto  4816.5   109.7  ±64.7  1521.7    OK   
+ 5    99  ✗   q8_0/q8_0    512     auto       -       -      -       -   ERR   
+ 6    99  ✗   q4_0/q4_0    512     auto       -       -      -       -   ERR   
+ 7    50  ✓    f16/f16     512     auto  5279.9   113.0  ±77.6  1663.0    OK   
+ 8    50  ✓   q8_0/q8_0    512     auto  5163.3   110.5  ±66.3  1626.3    OK   
+ 9    50  ✓   q4_0/q4_0    512     auto  5168.5   110.6  ±61.8  1628.0    OK   
+ 10   50  ✗    f16/f16     512     auto  4806.0   109.7  ±88.7  1518.6    OK   
+                            Dyno - Tuning Progress                             
+ #   ngl  fa   ctk/ctv   batch  threads  pp t/s  tg t/s      ±   score  status 
+ 1    99  ✓    f16/f16     512     auto  5323.5   113.1  ±72.1  1676.2    OK   
+ 2    99  ✓   q8_0/q8_0    512     auto  5189.0   110.6  ±77.1  1634.2    OK   
+ 3    99  ✓   q4_0/q4_0    512     auto  5174.4   110.5  ±69.6  1629.7    OK   
+ 4    99  ✗    f16/f16     512     auto  4816.5   109.7  ±64.7  1521.7    OK   
+ 5    99  ✗   q8_0/q8_0    512     auto       -       -      -       -   ERR   
+ 6    99  ✗   q4_0/q4_0    512     auto       -       -      -       -   ERR   
+ 7    50  ✓    f16/f16     512     auto  5279.9   113.0  ±77.6  1663.0    OK   
+ 8    50  ✓   q8_0/q8_0    512     auto  5163.3   110.5  ±66.3  1626.3    OK   
+ 9    50  ✓   q4_0/q4_0    512     auto  5168.5   110.6  ±61.8  1628.0    OK   
+ 10   50  ✗    f16/f16     512     auto  4806.0   109.7  ±88.7  1518.6    OK   
+ 11   50  ✗   q8_0/q8_0    512     auto       -       -      -       -   ERR   
+                            Dyno - Tuning Progress                             
+ #   ngl  fa   ctk/ctv   batch  threads  pp t/s  tg t/s      ±   score  status 
+ 1    99  ✓    f16/f16     512     auto  5323.5   113.1  ±72.1  1676.2    OK   
+ 2    99  ✓   q8_0/q8_0    512     auto  5189.0   110.6  ±77.1  1634.2    OK   
+ 3    99  ✓   q4_0/q4_0    512     auto  5174.4   110.5  ±69.6  1629.7    OK   
+ 4    99  ✗    f16/f16     512     auto  4816.5   109.7  ±64.7  1521.7    OK   
+ 5    99  ✗   q8_0/q8_0    512     auto       -       -      -       -   ERR   
+ 6    99  ✗   q4_0/q4_0    512     auto       -       -      -       -   ERR   
+ 7    50  ✓    f16/f16     512     auto  5279.9   113.0  ±77.6  1663.0    OK   
+ 8    50  ✓   q8_0/q8_0    512     auto  5163.3   110.5  ±66.3  1626.3    OK   
+ 9    50  ✓   q4_0/q4_0    512     auto  5168.5   110.6  ±61.8  1628.0    OK   
+ 10   50  ✗    f16/f16     512     auto  4806.0   109.7  ±88.7  1518.6    OK   
+ 11   50  ✗   q8_0/q8_0    512     auto       -       -      -       -   ERR   
+ 12   50  ✗   q4_0/q4_0    512     auto       -       -      -       -   ERR   
+Phase 2: Hill climb (batch size, threads)...
+                            Dyno - Tuning Progress                             
+ #   ngl  fa   ctk/ctv   batch  threads  pp t/s  tg t/s      ±   score  status 
+ 1    99  ✓    f16/f16     512     auto  5323.5   113.1  ±72.1  1676.2    OK   
+ 2    99  ✓   q8_0/q8_0    512     auto  5189.0   110.6  ±77.1  1634.2    OK   
+ 3    99  ✓   q4_0/q4_0    512     auto  5174.4   110.5  ±69.6  1629.7    OK   
+ 4    99  ✗    f16/f16     512     auto  4816.5   109.7  ±64.7  1521.7    OK   
+ 5    99  ✗   q8_0/q8_0    512     auto       -       -      -       -   ERR   
+ 6    99  ✗   q4_0/q4_0    512     auto       -       -      -       -   ERR   
+ 7    50  ✓    f16/f16     512     auto  5279.9   113.0  ±77.6  1663.0    OK   
+ 8    50  ✓   q8_0/q8_0    512     auto  5163.3   110.5  ±66.3  1626.3    OK   
+ 9    50  ✓   q4_0/q4_0    512     auto  5168.5   110.6  ±61.8  1628.0    OK   
+ 10   50  ✗    f16/f16     512     auto  4806.0   109.7  ±88.7  1518.6    OK   
+ 11   50  ✗   q8_0/q8_0    512     auto       -       -      -       -   ERR   
+ 12   50  ✗   q4_0/q4_0    512     auto       -       -      -       -   ERR   
+ 13   99  ✓    f16/f16     128     auto  3940.2   113.0  ±27.6  1261.2    OK   
+                            Dyno - Tuning Progress                             
+ #   ngl  fa   ctk/ctv   batch  threads  pp t/s  tg t/s      ±   score  status 
+ 1    99  ✓    f16/f16     512     auto  5323.5   113.1  ±72.1  1676.2    OK   
+ 2    99  ✓   q8_0/q8_0    512     auto  5189.0   110.6  ±77.1  1634.2    OK   
+ 3    99  ✓   q4_0/q4_0    512     auto  5174.4   110.5  ±69.6  1629.7    OK   
+ 4    99  ✗    f16/f16     512     auto  4816.5   109.7  ±64.7  1521.7    OK   
+ 5    99  ✗   q8_0/q8_0    512     auto       -       -      -       -   ERR   
+ 6    99  ✗   q4_0/q4_0    512     auto       -       -      -       -   ERR   
+ 7    50  ✓    f16/f16     512     auto  5279.9   113.0  ±77.6  1663.0    OK   
+ 8    50  ✓   q8_0/q8_0    512     auto  5163.3   110.5  ±66.3  1626.3    OK   
+ 9    50  ✓   q4_0/q4_0    512     auto  5168.5   110.6  ±61.8  1628.0    OK   
+ 10   50  ✗    f16/f16     512     auto  4806.0   109.7  ±88.7  1518.6    OK   
+ 11   50  ✗   q8_0/q8_0    512     auto       -       -      -       -   ERR   
+ 12   50  ✗   q4_0/q4_0    512     auto       -       -      -       -   ERR   
+ 13   99  ✓    f16/f16     128     auto  3940.2   113.0  ±27.6  1261.2    OK   
+ 14   99  ✓    f16/f16     256     auto  4743.0   113.0  ±16.3  1502.0    OK   
+                             Dyno - Tuning Progress                             
+ #   ngl  fa   ctk/ctv   batch  threads  pp t/s  tg t/s       ±   score  status 
+ 1    99  ✓    f16/f16     512     auto  5323.5   113.1   ±72.1  1676.2    OK   
+ 2    99  ✓   q8_0/q8_0    512     auto  5189.0   110.6   ±77.1  1634.2    OK   
+ 3    99  ✓   q4_0/q4_0    512     auto  5174.4   110.5   ±69.6  1629.7    OK   
+ 4    99  ✗    f16/f16     512     auto  4816.5   109.7   ±64.7  1521.7    OK   
+ 5    99  ✗   q8_0/q8_0    512     auto       -       -       -       -   ERR   
+ 6    99  ✗   q4_0/q4_0    512     auto       -       -       -       -   ERR   
+ 7    50  ✓    f16/f16     512     auto  5279.9   113.0   ±77.6  1663.0    OK   
+ 8    50  ✓   q8_0/q8_0    512     auto  5163.3   110.5   ±66.3  1626.3    OK   
+ 9    50  ✓   q4_0/q4_0    512     auto  5168.5   110.6   ±61.8  1628.0    OK   
+ 10   50  ✗    f16/f16     512     auto  4806.0   109.7   ±88.7  1518.6    OK   
+ 11   50  ✗   q8_0/q8_0    512     auto       -       -       -       -   ERR   
+ 12   50  ✗   q4_0/q4_0    512     auto       -       -       -       -   ERR   
+ 13   99  ✓    f16/f16     128     auto  3940.2   113.0   ±27.6  1261.2    OK   
+ 14   99  ✓    f16/f16     256     auto  4743.0   113.0   ±16.3  1502.0    OK   
+ 15   99  ✓    f16/f16    1024     auto  5306.5   113.1  ±101.2  1671.1    OK   
+                             Dyno - Tuning Progress                             
+ #   ngl  fa   ctk/ctv   batch  threads  pp t/s  tg t/s       ±   score  status 
+ 1    99  ✓    f16/f16     512     auto  5323.5   113.1   ±72.1  1676.2    OK   
+ 2    99  ✓   q8_0/q8_0    512     auto  5189.0   110.6   ±77.1  1634.2    OK   
+ 3    99  ✓   q4_0/q4_0    512     auto  5174.4   110.5   ±69.6  1629.7    OK   
+ 4    99  ✗    f16/f16     512     auto  4816.5   109.7   ±64.7  1521.7    OK   
+ 5    99  ✗   q8_0/q8_0    512     auto       -       -       -       -   ERR   
+ 6    99  ✗   q4_0/q4_0    512     auto       -       -       -       -   ERR   
+ 7    50  ✓    f16/f16     512     auto  5279.9   113.0   ±77.6  1663.0    OK   
+ 8    50  ✓   q8_0/q8_0    512     auto  5163.3   110.5   ±66.3  1626.3    OK   
+ 9    50  ✓   q4_0/q4_0    512     auto  5168.5   110.6   ±61.8  1628.0    OK   
+ 10   50  ✗    f16/f16     512     auto  4806.0   109.7   ±88.7  1518.6    OK   
+ 11   50  ✗   q8_0/q8_0    512     auto       -       -       -       -   ERR   
+ 12   50  ✗   q4_0/q4_0    512     auto       -       -       -       -   ERR   
+ 13   99  ✓    f16/f16     128     auto  3940.2   113.0   ±27.6  1261.2    OK   
+ 14   99  ✓    f16/f16     256     auto  4743.0   113.0   ±16.3  1502.0    OK   
+ 15   99  ✓    f16/f16    1024     auto  5306.5   113.1  ±101.2  1671.1    OK   
+ 16   99  ✓    f16/f16    2048     auto  5316.6   113.1   ±96.1  1674.1    OK   
+                             Dyno - Tuning Progress                             
+ #   ngl  fa   ctk/ctv   batch  threads  pp t/s  tg t/s       ±   score  status 
+ 1    99  ✓    f16/f16     512     auto  5323.5   113.1   ±72.1  1676.2    OK   
+ 2    99  ✓   q8_0/q8_0    512     auto  5189.0   110.6   ±77.1  1634.2    OK   
+ 3    99  ✓   q4_0/q4_0    512     auto  5174.4   110.5   ±69.6  1629.7    OK   
+ 4    99  ✗    f16/f16     512     auto  4816.5   109.7   ±64.7  1521.7    OK   
+ 5    99  ✗   q8_0/q8_0    512     auto       -       -       -       -   ERR   
+ 6    99  ✗   q4_0/q4_0    512     auto       -       -       -       -   ERR   
+ 7    50  ✓    f16/f16     512     auto  5279.9   113.0   ±77.6  1663.0    OK   
+ 8    50  ✓   q8_0/q8_0    512     auto  5163.3   110.5   ±66.3  1626.3    OK   
+ 9    50  ✓   q4_0/q4_0    512     auto  5168.5   110.6   ±61.8  1628.0    OK   
+ 10   50  ✗    f16/f16     512     auto  4806.0   109.7   ±88.7  1518.6    OK   
+ 11   50  ✗   q8_0/q8_0    512     auto       -       -       -       -   ERR   
+ 12   50  ✗   q4_0/q4_0    512     auto       -       -       -       -   ERR   
+ 13   99  ✓    f16/f16     128     auto  3940.2   113.0   ±27.6  1261.2    OK   
+ 14   99  ✓    f16/f16     256     auto  4743.0   113.0   ±16.3  1502.0    OK   
+ 15   99  ✓    f16/f16    1024     auto  5306.5   113.1  ±101.2  1671.1    OK   
+ 16   99  ✓    f16/f16    2048     auto  5316.6   113.1   ±96.1  1674.1    OK   
+ 17   99  ✓    f16/f16    4096     auto  5330.9   113.2   ±72.1  1678.5    OK   
+                             Dyno - Tuning Progress                             
+ #   ngl  fa   ctk/ctv   batch  threads  pp t/s  tg t/s       ±   score  status 
+ 1    99  ✓    f16/f16     512     auto  5323.5   113.1   ±72.1  1676.2    OK   
+ 2    99  ✓   q8_0/q8_0    512     auto  5189.0   110.6   ±77.1  1634.2    OK   
+ 3    99  ✓   q4_0/q4_0    512     auto  5174.4   110.5   ±69.6  1629.7    OK   
+ 4    99  ✗    f16/f16     512     auto  4816.5   109.7   ±64.7  1521.7    OK   
+ 5    99  ✗   q8_0/q8_0    512     auto       -       -       -       -   ERR   
+ 6    99  ✗   q4_0/q4_0    512     auto       -       -       -       -   ERR   
+ 7    50  ✓    f16/f16     512     auto  5279.9   113.0   ±77.6  1663.0    OK   
+ 8    50  ✓   q8_0/q8_0    512     auto  5163.3   110.5   ±66.3  1626.3    OK   
+ 9    50  ✓   q4_0/q4_0    512     auto  5168.5   110.6   ±61.8  1628.0    OK   
+ 10   50  ✗    f16/f16     512     auto  4806.0   109.7   ±88.7  1518.6    OK   
+ 11   50  ✗   q8_0/q8_0    512     auto       -       -       -       -   ERR   
+ 12   50  ✗   q4_0/q4_0    512     auto       -       -       -       -   ERR   
+ 13   99  ✓    f16/f16     128     auto  3940.2   113.0   ±27.6  1261.2    OK   
+ 14   99  ✓    f16/f16     256     auto  4743.0   113.0   ±16.3  1502.0    OK   
+ 15   99  ✓    f16/f16    1024     auto  5306.5   113.1  ±101.2  1671.1    OK   
+ 16   99  ✓    f16/f16    2048     auto  5316.6   113.1   ±96.1  1674.1    OK   
+ 17   99  ✓    f16/f16    4096     auto  5330.9   113.2   ±72.1  1678.5    OK   
+ 18   99  ✓    f16/f16    4096        6  5325.2   113.2   ±77.2  1676.8    OK   
+                             Dyno - Tuning Progress                             
+ #   ngl  fa   ctk/ctv   batch  threads  pp t/s  tg t/s       ±   score  status 
+ 1    99  ✓    f16/f16     512     auto  5323.5   113.1   ±72.1  1676.2    OK   
+ 2    99  ✓   q8_0/q8_0    512     auto  5189.0   110.6   ±77.1  1634.2    OK   
+ 3    99  ✓   q4_0/q4_0    512     auto  5174.4   110.5   ±69.6  1629.7    OK   
+ 4    99  ✗    f16/f16     512     auto  4816.5   109.7   ±64.7  1521.7    OK   
+ 5    99  ✗   q8_0/q8_0    512     auto       -       -       -       -   ERR   
+ 6    99  ✗   q4_0/q4_0    512     auto       -       -       -       -   ERR   
+ 7    50  ✓    f16/f16     512     auto  5279.9   113.0   ±77.6  1663.0    OK   
+ 8    50  ✓   q8_0/q8_0    512     auto  5163.3   110.5   ±66.3  1626.3    OK   
+ 9    50  ✓   q4_0/q4_0    512     auto  5168.5   110.6   ±61.8  1628.0    OK   
+ 10   50  ✗    f16/f16     512     auto  4806.0   109.7   ±88.7  1518.6    OK   
+ 11   50  ✗   q8_0/q8_0    512     auto       -       -       -       -   ERR   
+ 12   50  ✗   q4_0/q4_0    512     auto       -       -       -       -   ERR   
+ 13   99  ✓    f16/f16     128     auto  3940.2   113.0   ±27.6  1261.2    OK   
+ 14   99  ✓    f16/f16     256     auto  4743.0   113.0   ±16.3  1502.0    OK   
+ 15   99  ✓    f16/f16    1024     auto  5306.5   113.1  ±101.2  1671.1    OK   
+ 16   99  ✓    f16/f16    2048     auto  5316.6   113.1   ±96.1  1674.1    OK   
+ 17   99  ✓    f16/f16    4096     auto  5330.9   113.2   ±72.1  1678.5    OK   
+ 18   99  ✓    f16/f16    4096        6  5325.2   113.2   ±77.2  1676.8    OK   
+ 19   99  ✓    f16/f16    4096       12  5317.5   113.2   ±80.9  1674.5    OK   
+                             Dyno - Tuning Progress                             
+ #   ngl  fa   ctk/ctv   batch  threads  pp t/s  tg t/s       ±   score  status 
+ 1    99  ✓    f16/f16     512     auto  5323.5   113.1   ±72.1  1676.2    OK   
+ 2    99  ✓   q8_0/q8_0    512     auto  5189.0   110.6   ±77.1  1634.2    OK   
+ 3    99  ✓   q4_0/q4_0    512     auto  5174.4   110.5   ±69.6  1629.7    OK   
+ 4    99  ✗    f16/f16     512     auto  4816.5   109.7   ±64.7  1521.7    OK   
+ 5    99  ✗   q8_0/q8_0    512     auto       -       -       -       -   ERR   
+ 6    99  ✗   q4_0/q4_0    512     auto       -       -       -       -   ERR   
+ 7    50  ✓    f16/f16     512     auto  5279.9   113.0   ±77.6  1663.0    OK   
+ 8    50  ✓   q8_0/q8_0    512     auto  5163.3   110.5   ±66.3  1626.3    OK   
+ 9    50  ✓   q4_0/q4_0    512     auto  5168.5   110.6   ±61.8  1628.0    OK   
+ 10   50  ✗    f16/f16     512     auto  4806.0   109.7   ±88.7  1518.6    OK   
+ 11   50  ✗   q8_0/q8_0    512     auto       -       -       -       -   ERR   
+ 12   50  ✗   q4_0/q4_0    512     auto       -       -       -       -   ERR   
+ 13   99  ✓    f16/f16     128     auto  3940.2   113.0   ±27.6  1261.2    OK   
+ 14   99  ✓    f16/f16     256     auto  4743.0   113.0   ±16.3  1502.0    OK   
+ 15   99  ✓    f16/f16    1024     auto  5306.5   113.1  ±101.2  1671.1    OK   
+ 16   99  ✓    f16/f16    2048     auto  5316.6   113.1   ±96.1  1674.1    OK   
+ 17   99  ✓    f16/f16    4096     auto  5330.9   113.2   ±72.1  1678.5    OK   
+ 18   99  ✓    f16/f16    4096        6  5325.2   113.2   ±77.2  1676.8    OK   
+ 19   99  ✓    f16/f16    4096       12  5317.5   113.2   ±80.9  1674.5    OK   
+ 20   99  ✓    f16/f16    4096       24  5323.3   113.2   ±77.8  1676.2    OK   
+Thread plateau: 3 trials without >1% improvement, stopping thread search
+  Running final benchmark (3 runs)...
+
+📋 Shareable Report
+
+## 🏎️ Dyno Benchmark Report
+
+**Model:** qwen2.5-7b-instruct-q4_k_m.gguf
+**Quantization:** q4_k_m
+**Backend:** llama.cpp (b8abe41)
+**GPU:** NVIDIA A40 (46068 MiB)
+**Driver:** 580.178.04 | **CUDA:** 13.0
+**CPU:** Intel(R) Xeon(R) Gold 6126 CPU @ 2.60GHz (24 cores)
+**Date:** 2026-11-26T07:43:40.061991+00:00
+**Dyno:** v1.5.0
+
+### Results
+
+| Metric | Value |
+|--------|------:|
+| Prompt processing | 5337.5 tok/s |
+| Text generation | 113.2 tok/s |
+| PP variance | 41.13 |
+| TG variance | 0.00 |
+| Trials | 20 |
+
+### Winning Config
+
+| Parameter | Value |
+|-----------|------:|
+| GPU layers (ngl) | 99 |
+| Flash attention | ✓ |
+| K cache quant | `f16` |
+| V cache quant | `f16` |
+| Batch size | 4096 |
+| UB batch size | 512 |
+| Threads | auto |
+
+### Reproducible Command
+
+```bash
+$PROJECT_ROOT/llama.cpp/build-system-gcc/bin/llama-bench -m $PROJECT_ROOT/models/qwen2.5-7b-instruct-q4_k_m.gguf -ngl 99 -b 4096 -ub 512 -ctk f16 -ctv f16 -p 512 -n 128 --flash-attn on
+```
+
+### Hardware Fingerprint
+
+```json
+{
+  "gpu_name": "NVIDIA A40",
+  "vram_total_mib": 46068,
+  "driver_version": "580.178.04",
+  "cuda_version": "13.0",
+  "cpu_name": "Intel(R) Xeon(R) Gold 6126 CPU @ 2.60GHz",
+  "cpu_cores": 24,
+  "ram_total_mib": 192028,
+  "backend": "llama.cpp",
+  "backend_commit": "b8abe41",
+  "ik_features": null
+}
+```
+
+📄 Full JSON
+
+{
+  "dyno_version": "1.5.0",
+  "timestamp": "2026-11-26T07:43:40.061991+00:00",
+  "hardware": {
+    "gpu_name": "NVIDIA A40",
+    "vram_total_mib": 46068,
+    "driver_version": "580.178.04",
+    "cuda_version": "13.0",
+    "cpu_name": "Intel(R) Xeon(R) Gold 6126 CPU @ 2.60GHz",
+    "cpu_cores": 24,
+    "ram_total_mib": 192028,
+    "backend": "llama.cpp",
+    "backend_commit": "b8abe41",
+    "ik_features": null
+  },
+  "model": {
+    "path": "$PROJECT_ROOT/models/qwen2.5-7b-instruct-q4_k_m.gguf",
+    "name": "qwen2.5-7b-instruct-q4_k_m.gguf",
+    "sha256": "1875fb29e8c91c86615c00e92d8b4114e56bc24359adb5a8db8b36452fae4a49",
+    "quantization": "q4_k_m",
+    "file_size_bytes": 4683073536,
+    "is_moe": false
+  },
+  "winning_params": {
+    "ngl": 99,
+    "flash_attn": true,
+    "ct_k": "f16",
+    "ct_v": "f16",
+    "batch_size": 4096,
+    "ubatch_size": 512,
+    "threads": 0,
+    "fmoe": false,
+    "rtr": false,
+    "amb": false,
+    "pp": 512,
+    "tg": 128
+  },
+  "results": {
+    "median_pp_tokens_per_sec": 5337.51824,
+    "median_tg_tokens_per_sec": 113.235984,
+    "variance_pp": 41.133468572603455,
+    "variance_tg": 0.002556190709666511
+  },
+  "trial_count": 20,
+  "reproducible_command": "$PROJECT_ROOT/llama.cpp/build-system-gcc/bin/llama-bench -m $PROJECT_ROOT/models/qwen2.5-7b-instruct-q4_k_m.gguf -ngl 99 -b 4096 -ub 512 -ctk f16 -ctv f16 -p 512 -n 128 --flash-attn on",
+  "trials": [
+    {
+      "params": {
+        "ngl": 99,
+        "flash_attn": true,
+        "ct_k": "f16",
+        "ct_v": "f16",
+        "batch_size": 512,
+        "ubatch_size": 512,
+        "threads": 0,
+        "fmoe": false,
+        "rtr": false,
+        "amb": false,
+        "pp": 512,
+        "tg": 128
+      },
+      "pp_tokens_per_sec": 5323.514135,
+      "tg_tokens_per_sec": 113.075342,
+      "oom": false,
+      "error": null
+    },
+    {
+      "params": {
+        "ngl": 99,
+        "flash_attn": true,
+        "ct_k": "q8_0",
+        "ct_v": "q8_0",
+        "batch_size": 512,
+        "ubatch_size": 512,
+        "threads": 0,
+        "fmoe": false,
+        "rtr": false,
+        "amb": false,
+        "pp": 512,
+        "tg": 128
+      },
+      "pp_tokens_per_sec": 5189.044739,
+      "tg_tokens_per_sec": 110.634659,
+      "oom": false,
+      "error": null
+    },
+    {
+      "params": {
+        "ngl": 99,
+        "flash_attn": true,
+        "ct_k": "q4_0",
+        "ct_v": "q4_0",
+        "batch_size": 512,
+        "ubatch_size": 512,
+        "threads": 0,
+        "fmoe": false,
+        "rtr": false,
+        "amb": false,
+        "pp": 512,
+        "tg": 128
+      },
+      "pp_tokens_per_sec": 5174.407728,
+      "tg_tokens_per_sec": 110.542344,
+      "oom": false,
+      "error": null
+    },
+    {
+      "params": {
+        "ngl": 99,
+        "flash_attn": false,
+        "ct_k": "f16",
+        "ct_v": "f16",
+        "batch_size": 512,
+        "ubatch_size": 512,
+        "threads": 0,
+        "fmoe": false,
+        "rtr": false,
+        "amb": false,
+        "pp": 512,
+        "tg": 128
+      },
+      "pp_tokens_per_sec": 4816.524037,
+      "tg_tokens_per_sec": 109.699822,
+      "oom": false,
+      "error": null
+    },
+    {
+      "params": {
+        "ngl": 99,
+        "flash_attn": false,
+        "ct_k": "q8_0",
+        "ct_v": "q8_0",
+        "batch_size": 512,
+        "ubatch_size": 512,
+        "threads": 0,
+        "fmoe": false,
+        "rtr": false,
+        "amb": false,
+        "pp": 512,
+        "tg": 128
+      },
+      "pp_tokens_per_sec": null,
+      "tg_tokens_per_sec": null,
+      "oom": false,
+      "error": "llama-bench failed (exit 1)\n  > ggml_cuda_init: found 1 CUDA devices (Total VRAM: 45488 MiB):\n  >   Device 0: NVIDIA A40, compute capability 8.6, VMM: yes, VRAM: 45488 MiB\n  > llama_init_from_model: quantized V cache requires flash_attn to be 
+enabled\n  > llama_bench: error: failed to create context with model '$PROJECT_ROOT/models/qwen2.5-7b-instruct-q4_k_m.gguf'"
+    },
+    {
+      "params": {
+        "ngl": 99,
+        "flash_attn": false,
+        "ct_k": "q4_0",
+        "ct_v": "q4_0",
+        "batch_size": 512,
+        "ubatch_size": 512,
+        "threads": 0,
+        "fmoe": false,
+        "rtr": false,
+        "amb": false,
+        "pp": 512,
+        "tg": 128
+      },
+      "pp_tokens_per_sec": null,
+      "tg_tokens_per_sec": null,
+      "oom": false,
+      "error": "llama-bench failed (exit 1)\n  > ggml_cuda_init: found 1 CUDA devices (Total VRAM: 45488 MiB):\n  >   Device 0: NVIDIA A40, compute capability 8.6, VMM: yes, VRAM: 45488 MiB\n  > llama_init_from_model: quantized V cache requires flash_attn to be 
+enabled\n  > llama_bench: error: failed to create context with model '$PROJECT_ROOT/models/qwen2.5-7b-instruct-q4_k_m.gguf'"
+    },
+    {
+      "params": {
+        "ngl": 50,
+        "flash_attn": true,
+        "ct_k": "f16",
+        "ct_v": "f16",
+        "batch_size": 512,
+        "ubatch_size": 512,
+        "threads": 0,
+        "fmoe": false,
+        "rtr": false,
+        "amb": false,
+        "pp": 512,
+        "tg": 128
+      },
+      "pp_tokens_per_sec": 5279.903425,
+      "tg_tokens_per_sec": 112.957412,
+      "oom": false,
+      "error": null
+    },
+    {
+      "params": {
+        "ngl": 50,
+        "flash_attn": true,
+        "ct_k": "q8_0",
+        "ct_v": "q8_0",
+        "batch_size": 512,
+        "ubatch_size": 512,
+        "threads": 0,
+        "fmoe": false,
+        "rtr": false,
+        "amb": false,
+        "pp": 512,
+        "tg": 128
+      },
+      "pp_tokens_per_sec": 5163.279593,
+      "tg_tokens_per_sec": 110.475648,
+      "oom": false,
+      "error": null
+    },
+    {
+      "params": {
+        "ngl": 50,
+        "flash_attn": true,
+        "ct_k": "q4_0",
+        "ct_v": "q4_0",
+        "batch_size": 512,
+        "ubatch_size": 512,
+        "threads": 0,
+        "fmoe": false,
+        "rtr": false,
+        "amb": false,
+        "pp": 512,
+        "tg": 128
+      },
+      "pp_tokens_per_sec": 5168.535342,
+      "tg_tokens_per_sec": 110.570196,
+      "oom": false,
+      "error": null
+    },
+    {
+      "params": {
+        "ngl": 50,
+        "flash_attn": false,
+        "ct_k": "f16",
+        "ct_v": "f16",
+        "batch_size": 512,
+        "ubatch_size": 512,
+        "threads": 0,
+        "fmoe": false,
+        "rtr": false,
+        "amb": false,
+        "pp": 512,
+        "tg": 128
+      },
+      "pp_tokens_per_sec": 4806.00171,
+      "tg_tokens_per_sec": 109.734917,
+      "oom": false,
+      "error": null
+    },
+    {
+      "params": {
+        "ngl": 50,
+        "flash_attn": false,
+        "ct_k": "q8_0",
+        "ct_v": "q8_0",
+        "batch_size": 512,
+        "ubatch_size": 512,
+        "threads": 0,
+        "fmoe": false,
+        "rtr": false,
+        "amb": false,
+        "pp": 512,
+        "tg": 128
+      },
+      "pp_tokens_per_sec": null,
+      "tg_tokens_per_sec": null,
+      "oom": false,
+      "error": "llama-bench failed (exit 1)\n  > ggml_cuda_init: found 1 CUDA devices (Total VRAM: 45488 MiB):\n  >   Device 0: NVIDIA A40, compute capability 8.6, VMM: yes, VRAM: 45488 MiB\n  > llama_init_from_model: quantized V cache requires flash_attn to be 
+enabled\n  > llama_bench: error: failed to create context with model '$PROJECT_ROOT/models/qwen2.5-7b-instruct-q4_k_m.gguf'"
+    },
+    {
+      "params": {
+        "ngl": 50,
+        "flash_attn": false,
+        "ct_k": "q4_0",
+        "ct_v": "q4_0",
+        "batch_size": 512,
+        "ubatch_size": 512,
+        "threads": 0,
+        "fmoe": false,
+        "rtr": false,
+        "amb": false,
+        "pp": 512,
+        "tg": 128
+      },
+      "pp_tokens_per_sec": null,
+      "tg_tokens_per_sec": null,
+      "oom": false,
+      "error": "llama-bench failed (exit 1)\n  > ggml_cuda_init: found 1 CUDA devices (Total VRAM: 45488 MiB):\n  >   Device 0: NVIDIA A40, compute capability 8.6, VMM: yes, VRAM: 45488 MiB\n  > llama_init_from_model: quantized V cache requires flash_attn to be 
+enabled\n  > llama_bench: error: failed to create context with model '$PROJECT_ROOT/models/qwen2.5-7b-instruct-q4_k_m.gguf'"
+    },
+    {
+      "params": {
+        "ngl": 99,
+        "flash_attn": true,
+        "ct_k": "f16",
+        "ct_v": "f16",
+        "batch_size": 128,
+        "ubatch_size": 128,
+        "threads": 0,
+        "fmoe": false,
+        "rtr": false,
+        "amb": false,
+        "pp": 512,
+        "tg": 128
+      },
+      "pp_tokens_per_sec": 3940.180628,
+      "tg_tokens_per_sec": 112.994911,
+      "oom": false,
+      "error": null
+    },
+    {
+      "params": {
+        "ngl": 99,
+        "flash_attn": true,
+        "ct_k": "f16",
+        "ct_v": "f16",
+        "batch_size": 256,
+        "ubatch_size": 256,
+        "threads": 0,
+        "fmoe": false,
+        "rtr": false,
+        "amb": false,
+        "pp": 512,
+        "tg": 128
+      },
+      "pp_tokens_per_sec": 4742.957909,
+      "tg_tokens_per_sec": 113.004921,
+      "oom": false,
+      "error": null
+    },
+    {
+      "params": {
+        "ngl": 99,
+        "flash_attn": true,
+        "ct_k": "f16",
+        "ct_v": "f16",
+        "batch_size": 1024,
+        "ubatch_size": 512,
+        "threads": 0,
+        "fmoe": false,
+        "rtr": false,
+        "amb": false,
+        "pp": 512,
+        "tg": 128
+      },
+      "pp_tokens_per_sec": 5306.533632,
+      "tg_tokens_per_sec": 113.063281,
+      "oom": false,
+      "error": null
+    },
+    {
+      "params": {
+        "ngl": 99,
+        "flash_attn": true,
+        "ct_k": "f16",
+        "ct_v": "f16",
+        "batch_size": 2048,
+        "ubatch_size": 512,
+        "threads": 0,
+        "fmoe": false,
+        "rtr": false,
+        "amb": false,
+        "pp": 512,
+        "tg": 128
+      },
+      "pp_tokens_per_sec": 5316.612524,
+      "tg_tokens_per_sec": 113.056014,
+      "oom": false,
+      "error": null
+    },
+    {
+      "params": {
+        "ngl": 99,
+        "flash_attn": true,
+        "ct_k": "f16",
+        "ct_v": "f16",
+        "batch_size": 4096,
+        "ubatch_size": 512,
+        "threads": 0,
+        "fmoe": false,
+        "rtr": false,
+        "amb": false,
+        "pp": 512,
+        "tg": 128
+      },
+      "pp_tokens_per_sec": 5330.899867,
+      "tg_tokens_per_sec": 113.165878,
+      "oom": false,
+      "error": null
+    },
+    {
+      "params": {
+        "ngl": 99,
+        "flash_attn": true,
+        "ct_k": "f16",
+        "ct_v": "f16",
+        "batch_size": 4096,
+        "ubatch_size": 512,
+        "threads": 6,
+        "fmoe": false,
+        "rtr": false,
+        "amb": false,
+        "pp": 512,
+        "tg": 128
+      },
+      "pp_tokens_per_sec": 5325.249819,
+      "tg_tokens_per_sec": 113.17668,
+      "oom": false,
+      "error": null
+    },
+    {
+      "params": {
+        "ngl": 99,
+        "flash_attn": true,
+        "ct_k": "f16",
+        "ct_v": "f16",
+        "batch_size": 4096,
+        "ubatch_size": 512,
+        "threads": 12,
+        "fmoe": false,
+        "rtr": false,
+        "amb": false,
+        "pp": 512,
+        "tg": 128
+      },
+      "pp_tokens_per_sec": 5317.472487,
+      "tg_tokens_per_sec": 113.214404,
+      "oom": false,
+      "error": null
+    },
+    {
+      "params": {
+        "ngl": 99,
+        "flash_attn": true,
+        "ct_k": "f16",
+        "ct_v": "f16",
+        "batch_size": 4096,
+        "ubatch_size": 512,
+        "threads": 24,
+        "fmoe": false,
+        "rtr": false,
+        "amb": false,
+        "pp": 512,
+        "tg": 128
+      },
+      "pp_tokens_per_sec": 5323.272899,
+      "tg_tokens_per_sec": 113.223895,
+      "oom": false,
+      "error": null
+    }
+  ]
+}
+
+✓ Report also saved to: dyno-report-NVIDIA_A40-qwen2.5-7b-instruct-q4_k_m.json
+
+Next: dyno submit qwen2.5-7b-instruct-q4_k_m.gguf to share your results with the community

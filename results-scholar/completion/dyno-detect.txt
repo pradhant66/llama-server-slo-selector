@@ -1,0 +1,18 @@
+                  System Detection                   
+ Component  Value                                    
+ GPU        NVIDIA A40                               
+ VRAM       46068 MiB                                
+ Driver     580.178.04                               
+ CUDA       13.0                                     
+ CPU        Intel(R) Xeon(R) Gold 6126 CPU @ 2.60GHz 
+ Cores      24                                       
+ RAM        192028 MiB                               
+ Backend    llama.cpp                                
+ Commit     b8abe41                                  
+
+                                       Binary Status                                        
+ Binary        Status                                                                       
+ llama-bench   ✓ $PROJECT_ROOT/llama.cpp/build-system-gcc/bin/llama-bench  
+ llama-server  ✓ $PROJECT_ROOT/llama.cpp/build-system-gcc/bin/llama-server 
+ Ollama        ✗ Not detected                                                               
+ LM Studio     ✗ Not detected                                                               

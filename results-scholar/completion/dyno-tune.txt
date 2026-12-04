@@ -1,0 +1,69 @@
+  Build commit: b8abe41
+  Model params: 7615616512
+  Model type: qwen2 7B Q4_K - Medium
+  Model size (llama-bench): 4.36 GiB
+
+  Model type: Dense (skipping MoE-specific tuning)
+
+Dyno Tuning - mode: quick
+  Model: $PROJECT_ROOT/models/qwen2.5-7b-instruct-q4_k_m.gguf
+  Model size: 4466 MiB
+  VRAM: 46068 MiB
+  Backend: llama.cpp
+
+Phase 1: Coarse sweep (ngl, flash attention, KV cache)...
+                           Dyno - Tuning Progress                            
+ #  ngl  fa  ctk/ctv  batch  threads  pp t/s  tg t/s       ±   score  status 
+ 1   99  ✓   f16/f16    512     auto  5449.1   113.9  ±104.4  1714.5    OK   
+Phase 2: Hill climb (batch size, threads)...
+                           Dyno - Tuning Progress                            
+ #  ngl  fa  ctk/ctv  batch  threads  pp t/s  tg t/s       ±   score  status 
+ 1   99  ✓   f16/f16    512     auto  5449.1   113.9  ±104.4  1714.5    OK   
+ 2   99  ✓   f16/f16    256     auto  4845.2   113.7   ±29.2  1533.1    OK   
+                           Dyno - Tuning Progress                            
+ #  ngl  fa  ctk/ctv  batch  threads  pp t/s  tg t/s       ±   score  status 
+ 1   99  ✓   f16/f16    512     auto  5449.1   113.9  ±104.4  1714.5    OK   
+ 2   99  ✓   f16/f16    256     auto  4845.2   113.7   ±29.2  1533.1    OK   
+ 3   99  ✓   f16/f16   1024     auto  5408.1   113.7   ±81.8  1702.0    OK   
+                           Dyno - Tuning Progress                            
+ #  ngl  fa  ctk/ctv  batch  threads  pp t/s  tg t/s       ±   score  status 
+ 1   99  ✓   f16/f16    512     auto  5449.1   113.9  ±104.4  1714.5    OK   
+ 2   99  ✓   f16/f16    256     auto  4845.2   113.7   ±29.2  1533.1    OK   
+ 3   99  ✓   f16/f16   1024     auto  5408.1   113.7   ±81.8  1702.0    OK   
+ 4   99  ✓   f16/f16   2048     auto  5390.5   113.5   ±82.6  1696.6    OK   
+Batch plateau: 3 trials without >1% improvement, stopping batch search
+                           Dyno - Tuning Progress                            
+ #  ngl  fa  ctk/ctv  batch  threads  pp t/s  tg t/s       ±   score  status 
+ 1   99  ✓   f16/f16    512     auto  5449.1   113.9  ±104.4  1714.5    OK   
+ 2   99  ✓   f16/f16    256     auto  4845.2   113.7   ±29.2  1533.1    OK   
+ 3   99  ✓   f16/f16   1024     auto  5408.1   113.7   ±81.8  1702.0    OK   
+ 4   99  ✓   f16/f16   2048     auto  5390.5   113.5   ±82.6  1696.6    OK   
+ 5   99  ✓   f16/f16    512       12  5380.0   113.4   ±82.8  1693.4    OK   
+                           Dyno - Tuning Progress                            
+ #  ngl  fa  ctk/ctv  batch  threads  pp t/s  tg t/s       ±   score  status 
+ 1   99  ✓   f16/f16    512     auto  5449.1   113.9  ±104.4  1714.5    OK   
+ 2   99  ✓   f16/f16    256     auto  4845.2   113.7   ±29.2  1533.1    OK   
+ 3   99  ✓   f16/f16   1024     auto  5408.1   113.7   ±81.8  1702.0    OK   
+ 4   99  ✓   f16/f16   2048     auto  5390.5   113.5   ±82.6  1696.6    OK   
+ 5   99  ✓   f16/f16    512       12  5380.0   113.4   ±82.8  1693.4    OK   
+ 6   99  ✓   f16/f16    512       24  5344.1   113.3   ±74.7  1682.6    OK   
+
+                           Dyno - Tuning Progress                            
+ #  ngl  fa  ctk/ctv  batch  threads  pp t/s  tg t/s       ±   score  status 
+ 1   99  ✓   f16/f16    512     auto  5449.1   113.9  ±104.4  1714.5    OK   
+ 2   99  ✓   f16/f16    256     auto  4845.2   113.7   ±29.2  1533.1    OK   
+ 3   99  ✓   f16/f16   1024     auto  5408.1   113.7   ±81.8  1702.0    OK   
+ 4   99  ✓   f16/f16   2048     auto  5390.5   113.5   ±82.6  1696.6    OK   
+ 5   99  ✓   f16/f16    512       12  5380.0   113.4   ±82.8  1693.4    OK   
+ 6   99  ✓   f16/f16    512       24  5344.1   113.3   ±74.7  1682.6    OK   
+
+✓ Tuning complete!
+╭───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── 🏆 Best Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ Winning Config:                                                                                                                                                                                                                                                           │
+│   ngl=99, fa=✓                                                                                                                                                                                                                                                            │
+│   ctk=f16, ctv=f16                                                                                                                                                                                                                                                        │
+│   batch=512, ubatch=512                                                                                                                                                                                                                                                   │
+│   threads=auto                                                                                                                                                                                                                                                            │
+╰───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+Next: dyno bench qwen2.5-7b-instruct-q4_k_m.gguf --ngl 99 --fa --ctk f16 --ctv f16 --batch 512 --ubatch 512 --threads 0
