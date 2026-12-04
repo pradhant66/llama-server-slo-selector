@@ -1,0 +1,121 @@
+emote: Total 148 (delta 73), reused 52 (delta 52), pack-reused 57 (from 1)
+Receiving objects: 100% (148/148), 51.93 KiB | 3.46 MiB/s, done.
+Resolving deltas: 100% (92/92), done.
+HEAD is now at 60bf3e8 Fix shellcheck warnings in start script
+progress 1/24 (4.2%) elapsed=17.2s last=instances=1 parallel=1 batch=512 ubatch=256 concurrency=8
+progress 2/24 (8.3%) elapsed=28.8s last=instances=1 parallel=1 batch=512 ubatch=512 concurrency=8
+progress 3/24 (12.5%) elapsed=40.4s last=instances=1 parallel=1 batch=1024 ubatch=256 concurrency=8
+progress 4/24 (16.7%) elapsed=52.1s last=instances=1 parallel=1 batch=1024 ubatch=512 concurrency=8
+progress 5/24 (20.8%) elapsed=63.8s last=instances=1 parallel=1 batch=2048 ubatch=256 concurrency=8
+progress 6/24 (25.0%) elapsed=75.6s last=instances=1 parallel=1 batch=2048 ubatch=512 concurrency=8
+progress 7/24 (29.2%) elapsed=83.6s last=instances=1 parallel=2 batch=512 ubatch=256 concurrency=8
+progress 8/24 (33.3%) elapsed=91.4s last=instances=1 parallel=2 batch=512 ubatch=512 concurrency=8
+progress 9/24 (37.5%) elapsed=99.2s last=instances=1 parallel=2 batch=1024 ubatch=256 concurrency=8
+progress 10/24 (41.7%) elapsed=107.1s last=instances=1 parallel=2 batch=1024 ubatch=512 concurrency=8
+progress 11/24 (45.8%) elapsed=114.9s last=instances=1 parallel=2 batch=2048 ubatch=256 concurrency=8
+progress 12/24 (50.0%) elapsed=122.8s last=instances=1 parallel=2 batch=2048 ubatch=512 concurrency=8
+progress 13/24 (54.2%) elapsed=128.7s last=instances=1 parallel=4 batch=512 ubatch=256 concurrency=8
+progress 14/24 (58.3%) elapsed=134.7s last=instances=1 parallel=4 batch=512 ubatch=512 concurrency=8
+progress 15/24 (62.5%) elapsed=140.6s last=instances=1 parallel=4 batch=1024 ubatch=256 concurrency=8
+progress 16/24 (66.7%) elapsed=146.5s last=instances=1 parallel=4 batch=1024 ubatch=512 concurrency=8
+progress 17/24 (70.8%) elapsed=152.5s last=instances=1 parallel=4 batch=2048 ubatch=256 concurrency=8
+progress 18/24 (75.0%) elapsed=158.5s last=instances=1 parallel=4 batch=2048 ubatch=512 concurrency=8
+progress 19/24 (79.2%) elapsed=163.8s last=instances=1 parallel=8 batch=512 ubatch=256 concurrency=8
+progress 20/24 (83.3%) elapsed=169.0s last=instances=1 parallel=8 batch=512 ubatch=512 concurrency=8
+progress 21/24 (87.5%) elapsed=174.3s last=instances=1 parallel=8 batch=1024 ubatch=256 concurrency=8
+progress 22/24 (91.7%) elapsed=179.6s last=instances=1 parallel=8 batch=1024 ubatch=512 concurrency=8
+progress 23/24 (95.8%) elapsed=184.9s last=instances=1 parallel=8 batch=2048 ubatch=256 concurrency=8
+progress 24/24 (100.0%) elapsed=190.2s last=instances=1 parallel=8 batch=2048 ubatch=512 concurrency=8
+instances,parallel,batch,ubatch,concurrency,throughput_tps,total_tokens,elapsed_s,errors
+results_file=$PROJECT_ROOT/llama-throughput-lab/results/upstream-baseline.VkBNf9/f16/full_sweep/full_sweep_20261204_182019.csv
+1,1,512,256,8,105.6,960,9.09,0
+1,1,512,512,8,107.7,960,8.91,0
+1,1,1024,256,8,107.6,960,8.93,0
+1,1,1024,512,8,107.5,960,8.93,0
+1,1,2048,256,8,107.2,960,8.95,0
+1,1,2048,512,8,107.1,960,8.96,0
+1,2,512,256,8,183.6,960,5.23,0
+1,2,512,512,8,190.0,960,5.05,0
+1,2,1024,256,8,189.9,960,5.05,0
+1,2,1024,512,8,189.8,960,5.06,0
+1,2,2048,256,8,189.5,960,5.07,0
+1,2,2048,512,8,189.6,960,5.06,0
+1,4,512,256,8,302.8,960,3.17,0
+1,4,512,512,8,303.5,960,3.16,0
+1,4,1024,256,8,303.9,960,3.16,0
+1,4,1024,512,8,306.0,960,3.14,0
+1,4,2048,256,8,299.8,960,3.20,0
+1,4,2048,512,8,303.5,960,3.16,0
+1,8,512,256,8,383.6,960,2.50,0
+1,8,512,512,8,387.4,960,2.48,0
+1,8,1024,256,8,380.9,960,2.52,0
+1,8,1024,512,8,386.1,960,2.49,0
+1,8,2048,256,8,382.2,960,2.51,0
+1,8,2048,512,8,387.4,960,2.48,0
+best instances=1 parallel=8 batch=512 ubatch=512 concurrency=8 throughput_tps=387.4
+progress 1/24 (4.2%) elapsed=11.9s last=instances=1 parallel=1 batch=512 ubatch=256 concurrency=8
+progress 2/24 (8.3%) elapsed=24.0s last=instances=1 parallel=1 batch=512 ubatch=512 concurrency=8
+progress 3/24 (12.5%) elapsed=36.1s last=instances=1 parallel=1 batch=1024 ubatch=256 concurrency=8
+progress 4/24 (16.7%) elapsed=48.2s last=instances=1 parallel=1 batch=1024 ubatch=512 concurrency=8
+progress 5/24 (20.8%) elapsed=60.3s last=instances=1 parallel=1 batch=2048 ubatch=256 concurrency=8
+progress 6/24 (25.0%) elapsed=72.4s last=instances=1 parallel=1 batch=2048 ubatch=512 concurrency=8
+progress 7/24 (29.2%) elapsed=80.5s last=instances=1 parallel=2 batch=512 ubatch=256 concurrency=8
+progress 8/24 (33.3%) elapsed=88.5s last=instances=1 parallel=2 batch=512 ubatch=512 concurrency=8
+progress 9/24 (37.5%) elapsed=96.5s last=instances=1 parallel=2 batch=1024 ubatch=256 concurrency=8
+progress 10/24 (41.7%) elapsed=104.4s last=instances=1 parallel=2 batch=1024 ubatch=512 concurrency=8
+progress 11/24 (45.8%) elapsed=112.5s last=instances=1 parallel=2 batch=2048 ubatch=256 concurrency=8
+progress 12/24 (50.0%) elapsed=120.4s last=instances=1 parallel=2 batch=2048 ubatch=512 concurrency=8
+progress 13/24 (54.2%) elapsed=126.5s last=instances=1 parallel=4 batch=512 ubatch=256 concurrency=8
+progress 14/24 (58.3%) elapsed=132.5s last=instances=1 parallel=4 batch=512 ubatch=512 concurrency=8
+progress 15/24 (62.5%) elapsed=138.5s last=instances=1 parallel=4 batch=1024 ubatch=256 concurrency=8
+progress 16/24 (66.7%) elapsed=144.6s last=instances=1 parallel=4 batch=1024 ubatch=512 concurrency=8
+progress 17/24 (70.8%) elapsed=150.6s last=instances=1 parallel=4 batch=2048 ubatch=256 concurrency=8
+progress 18/24 (75.0%) elapsed=156.7s last=instances=1 parallel=4 batch=2048 ubatch=512 concurrency=8
+progress 19/24 (79.2%) elapsed=162.0s last=instances=1 parallel=8 batch=512 ubatch=256 concurrency=8
+progress 20/24 (83.3%) elapsed=167.3s last=instances=1 parallel=8 batch=512 ubatch=512 concurrency=8
+progress 21/24 (87.5%) elapsed=172.6s last=instances=1 parallel=8 batch=1024 ubatch=256 concurrency=8
+progress 22/24 (91.7%) elapsed=177.9s last=instances=1 parallel=8 batch=1024 ubatch=512 concurrency=8
+progress 23/24 (95.8%) elapsed=183.2s last=instances=1 parallel=8 batch=2048 ubatch=256 concurrency=8
+progress 24/24 (100.0%) elapsed=188.5s last=instances=1 parallel=8 batch=2048 ubatch=512 concurrency=8
+instances,parallel,batch,ubatch,concurrency,throughput_tps,total_tokens,elapsed_s,errors
+results_file=$PROJECT_ROOT/llama-throughput-lab/results/upstream-baseline.VkBNf9/q8_0/full_sweep/full_sweep_20261204_182330.csv
+1,1,512,256,8,102.9,960,9.33,0
+1,1,512,512,8,102.9,960,9.33,0
+1,1,1024,256,8,102.9,960,9.33,0
+1,1,1024,512,8,103.0,960,9.32,0
+1,1,2048,256,8,103.0,960,9.32,0
+1,1,2048,512,8,103.1,960,9.31,0
+1,2,512,256,8,183.8,960,5.22,0
+1,2,512,512,8,184.0,960,5.22,0
+1,2,1024,256,8,183.8,960,5.22,0
+1,2,1024,512,8,185.7,960,5.17,0
+1,2,2048,256,8,184.5,960,5.20,0
+1,2,2048,512,8,184.5,960,5.20,0
+1,4,512,256,8,294.7,960,3.26,0
+1,4,512,512,8,302.2,960,3.18,0
+1,4,1024,256,8,292.5,960,3.28,0
+1,4,1024,512,8,296.1,960,3.24,0
+1,4,2048,256,8,292.8,960,3.28,0
+1,4,2048,512,8,296.2,960,3.24,0
+1,8,512,256,8,382.0,960,2.51,0
+1,8,512,512,8,383.4,960,2.50,0
+1,8,1024,256,8,377.5,960,2.54,0
+1,8,1024,512,8,386.3,960,2.48,0
+1,8,2048,256,8,383.5,960,2.50,0
+1,8,2048,512,8,382.3,960,2.51,0
+best instances=1 parallel=8 batch=1024 ubatch=512 concurrency=8 throughput_tps=386.3
+Upstream winner: slots=8 batch=512 ubatch=512 cache=f16
+upstream-a: train P95=2.187653219792992 throughput=170.96 memory=5540.0 heldout_feasible=False
+Resolved slots: 8
+Report: $PROJECT_ROOT/llama-throughput-lab/results/upstream-baseline.VkBNf9/upstream-a.json
+selected-a: train P95=2.253702395129949 throughput=168.21 memory=5124.0 heldout_feasible=True
+Resolved slots: 8
+Report: $PROJECT_ROOT/llama-throughput-lab/results/upstream-baseline.VkBNf9/selected-a.json
+selected-b: train P95=2.2465436342172325 throughput=168.35 memory=5124.0 heldout_feasible=True
+Resolved slots: 8
+Report: $PROJECT_ROOT/llama-throughput-lab/results/upstream-baseline.VkBNf9/selected-b.json
+upstream-b: train P95=2.192795214243233 throughput=170.62 memory=5540.0 heldout_feasible=False
+Resolved slots: 8
+Report: $PROJECT_ROOT/llama-throughput-lab/results/upstream-baseline.VkBNf9/upstream-b.json
+Completed: $PROJECT_ROOT/llama-throughput-lab/results/upstream-baseline.VkBNf9
+bash-5.1$ 

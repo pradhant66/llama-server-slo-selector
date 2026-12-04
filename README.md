@@ -130,6 +130,25 @@ For the quality check, build `llama-perplexity`, fetch WikiText-2 with
 with `cache=f16` and `cache=q8_0`. The reference logs ship under
 `results-scholar/quality-full-*.log`.
 
+### Direct upstream comparison
+
+`results-scholar/upstream-baseline/` contains the two 24-row tables
+captured from the pinned upstream sweep, the console output, and the four
+paired replay reports. The original nonstreaming sweep ranked settings on
+its repeated-prompt workload. The paired streaming replays evaluated that
+winner and the frozen selector choice on the same development prompts.
+Use the JSON fields `heldout_replays` and `shifted_heldout_replays` to
+compute mean throughput and mean replay P95 TTFT, and take the maximum of
+`peak_gpu_mib` for each setting across both workloads.
+
+On Scholar with the pinned server, model, and CUDA loaded, install or load
+nginx, or set `NGINX_BIN` to its absolute executable path. Copy the
+development traces to `results/ultrachat-traces` as shown above, then run
+`bash scripts/run_upstream_baseline.sh` in an A40 allocation. The runner
+snapshots the upstream code and translates its legacy microbatch flag at
+launch. It writes both sweep tables and paired replay JSONs to a fresh
+directory under `results/`.
+
 ## Quick Start
 
 1) Create and activate a virtual environment (optional):
